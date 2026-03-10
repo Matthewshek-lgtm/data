@@ -26,10 +26,13 @@ sup_agg = None
 def load_data():
     global inv_df, dem_df, sup_df, log_df, sup_agg
     try:
-        inv_df = pd.read_excel("sales_data.xlsx", sheet_name='Inventory')
-        dem_df = pd.read_excel("sales_data.xlsx", sheet_name='Demand_Forecast')
-        sup_df = pd.read_excel("sales_data.xlsx", sheet_name='Supplier_Perf')
-        log_df = pd.read_excel("sales_data.xlsx", sheet_name='Logistics_Cost')
+        file_path = os.path.join(os.path.dirname(__file__), "data", "sales_data.xlsx")
+        
+        # Load data from the Excel file
+        inv_df = pd.read_excel(file_path, sheet_name='Inventory')
+        dem_df = pd.read_excel(file_path, sheet_name='Demand_Forecast')
+        sup_df = pd.read_excel(file_path, sheet_name='Supplier_Perf')
+        log_df = pd.read_excel(file_path, sheet_name='Logistics_Cost')
         dem_df['Date'] = pd.to_datetime(dem_df['Date'])
         _build_supplier_scores()
         print("[OK] Data loaded successfully.")
@@ -1035,3 +1038,4 @@ if __name__ == '__main__':
     load_data()
     print("Starting Supply Chain AI Chatbot on http://localhost:5000")
     app.run(debug=True, port=5000)
+
